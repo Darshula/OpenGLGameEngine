@@ -4,6 +4,7 @@ on:
   workflow_run:
     workflows: ['Release packages']
     types: [completed]
+  workflow_dispatch:
 
 permissions:
   actions: read
