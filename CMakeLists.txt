@@ -9,7 +9,7 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
 
 project(
   "LearningOpenGL"
-  VERSION 0.1.0
+  VERSION 0.1.1
   LANGUAGES CXX)
 
 #
