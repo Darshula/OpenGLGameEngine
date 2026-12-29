@@ -1,0 +1,25 @@
+name: Notify central Vercel hosting deployment
+
+on:
+  workflow_run:
+    workflows: ["Release packages"]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  notify-vercel:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deployment hook
+        env:
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK" ]; then
+            echo "Missing VERCEL_DEPLOY_HOOK secret" >&2
+            exit 1
+          fi
+          curl --fail-with-body --show-error --silent --retry 3 \
+            --max-time 30 \
+            --request POST "$VERCEL_DEPLOY_HOOK"
